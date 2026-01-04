@@ -22,6 +22,16 @@ const App = () => {
     setNumber('');
   }
 
+
+  const  deleteHandler = (idx)=>{
+    
+    const copyUser = [...data];
+
+    copyUser.splice(idx,1);
+
+    setData(copyUser);
+  }
+
   return (
     <div className="w-full min-h-screen bg-zinc-900 text-white p-10  ">
 
@@ -42,7 +52,7 @@ const App = () => {
             <div className='flex gap-5 flex-wrap '>
               
 {data.map((item,idx)=>{
-  return <Cart key={idx} name={item.name} number={item.number}/>
+  return <Cart key={idx} name={item.name} number={item.number} deleteHandler={deleteHandler} />
 })}
 
  </div>

@@ -18,6 +18,12 @@ const Cart = (props) => {
           <p>{props.number}</p>
         </div>
 
+        <div className='ml-12 text-red-500  text-sm'>
+          <button onClick={()=>{
+            props.deleteHandler(props.idx)
+          }}>Delete</button>
+        </div>
+
       </div>
     </div>
   )
